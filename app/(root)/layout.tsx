@@ -1,8 +1,10 @@
 "use client";
+
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import Loading from "../loading";
-import gsap from "gsap";
 import { Header } from "@/components/common/Header";
+import { HeroSocialRail } from "@/components/hero/HeroSocialRail";
 
 type Particle = {
   x: number;
@@ -23,13 +25,10 @@ type Bolt = {
 };
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
+  const pathname = usePathname();
   const [isLoading, setIsLoading] = useState(true);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const logoRef = useRef<HTMLDivElement>(null);
-  const textRef = useRef<HTMLHeadingElement>(null);
-  const subRef = useRef<HTMLParagraphElement>(null);
-  const arrowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -80,8 +79,6 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
         max: 10,
       });
     };
-
-    let pct = 0;
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
@@ -140,42 +137,10 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
         ctx.restore();
       }
 
-      if (pct < 100) {
-        pct += Math.random() * 1.6;
-        // setProgress(Math.min(100, Math.floor(pct)));
-      }
-
       raf = requestAnimationFrame(draw);
     };
 
     draw();
-
-    const tl = gsap.timeline();
-
-    tl.fromTo(
-      logoRef.current,
-      { opacity: 0, scale: 0.5, y: -30 },
-      { opacity: 1, scale: 1, y: 0, duration: 1.2 },
-    )
-      .fromTo(
-        textRef.current,
-        { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, duration: 1 },
-        "-=0.5",
-      )
-      .fromTo(
-        subRef.current,
-        { opacity: 0 },
-        { opacity: 0.4, duration: 1 },
-        "-=0.4",
-      );
-
-    gsap.to(arrowRef.current, {
-      y: 12,
-      repeat: -1,
-      yoyo: true,
-      duration: 1.2,
-    });
 
     return () => {
       cancelAnimationFrame(raf);
@@ -187,18 +152,17 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
     const t = setTimeout(() => setIsLoading(false), 3000);
     return () => clearTimeout(t);
   }, []);
+
   return (
-    <div className="relative min-h-screen w-full overflow-hidden">
-      {/* Background Canvas Always Active */}
+    <div className="relative min-h-screen w-full overflow-x-hidden">
       <canvas ref={canvasRef} className="fixed inset-0 z-0" />
 
-      {/* Main Content */}
       <div className="relative z-10">
-        <Header />
+        <Header key={pathname} />
+        <HeroSocialRail />
         {children}
       </div>
 
-      {/* Loading Overlay */}
       {isLoading && (
         <div className="fixed inset-0 z-50">
           <Loading />
