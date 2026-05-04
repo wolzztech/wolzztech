@@ -1,9 +1,1 @@
-import React from 'react'
-
-const WolzzHero = () => {
-  return (
-    <div>WolzzHero</div>
-  )
-}
-
-export default WolzzHero
+export { default } from "./hero/WolzzHero";
