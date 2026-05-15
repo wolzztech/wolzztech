@@ -12,7 +12,7 @@ export const site = {
   email: "wolzztech@gmail.com",
   logo: "/Logo-White-Horizontal.png",
   ogImage: "/Icon_logo.jpg",
-  twitter: "@wolzz",
+  twitter: "@wolzztech",
   keywords: [
     "software agency",
     "web development agency",
@@ -30,7 +30,7 @@ export const site = {
   ],
   social: {
     // linkedin: "https://linkedin.com/company/wolzz",
-    twitter: "https://twitter.com/wolzz",
+    twitter: "https://x.com/wolzztech",
     github: "https://github.com/wolzztech",
   },
 } as const;

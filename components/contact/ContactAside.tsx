@@ -9,8 +9,8 @@ const steps = [
 
 const social = [
   { label: "LinkedIn", href: "https://linkedin.com" },
-  { label: "Twitter", href: "https://twitter.com" },
-  { label: "GitHub", href: "https://github.com" },
+  { label: "Twitter", href: "https://x.com/wolzztech" },
+  { label: "GitHub", href: "https://github.com/wolzztech" },
 ];
 
 export function ContactAside() {

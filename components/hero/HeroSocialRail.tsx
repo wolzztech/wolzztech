@@ -59,8 +59,8 @@ function TwitterIcon(props: SVGProps<SVGSVGElement>) {
 
 const links = [
   { href: "https://linkedin.com", icon: LinkedinIcon, label: "LinkedIn" },
-  { href: "https://twitter.com", icon: TwitterIcon, label: "Twitter" },
-  { href: "https://github.com", icon: GithubIcon, label: "GitHub" },
+  { href: "https://x.com/wolzztech", icon: TwitterIcon, label: "Twitter" },
+  { href: "https://github.com/wolzztech", icon: GithubIcon, label: "GitHub" },
 ];
 
 export function HeroSocialRail() {
