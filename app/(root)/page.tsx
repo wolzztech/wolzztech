@@ -1,12 +1,17 @@
+import type { Metadata } from "next";
 import WolzzHero from "@/components/WolzzHero";
-import React from "react";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { breadcrumbJsonLd, homeJsonLd } from "@/lib/seo/json-ld";
+import { breadcrumbsFor, seoPages } from "@/lib/seo/pages";
 
-const page = () => {
+export const metadata: Metadata = createPageMetadata(seoPages.home);
+
+export default function HomePage() {
   return (
-    <div>
+    <>
+      <JsonLd data={[...homeJsonLd(), breadcrumbJsonLd(breadcrumbsFor("home"))]} />
       <WolzzHero />
-    </div>
+    </>
   );
-};
-
-export default page;
+}

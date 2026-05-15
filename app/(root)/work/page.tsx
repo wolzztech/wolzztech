@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import { MarketingPage } from "@/components/layout/MarketingPage";
+import { PageSeo } from "@/components/seo/PageSeo";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { seoPages } from "@/lib/seo/pages";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+
+export const metadata: Metadata = createPageMetadata(seoPages.work);
 
 const cases = [
   {
@@ -43,6 +49,7 @@ const cases = [
 
 export default function WorkPage() {
   return (
+    <PageSeo page="work">
     <MarketingPage
       eyebrow="Work"
       title="Selected outcomes"
@@ -86,5 +93,6 @@ export default function WorkPage() {
         </Link>
       </div>
     </MarketingPage>
+    </PageSeo>
   );
 }

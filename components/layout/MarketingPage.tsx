@@ -14,7 +14,10 @@ export function MarketingPage({
   children,
 }: MarketingPageProps) {
   return (
-    <main className="min-h-screen text-white pt-24 sm:pt-28 pb-20 px-5 sm:px-8 max-w-6xl mx-auto relative">
+    <main
+      id="main-content"
+      className="min-h-screen text-white pt-24 sm:pt-28 pb-20 px-5 sm:px-8 max-w-6xl mx-auto relative"
+    >
       <div className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[radial-gradient(circle,_rgba(47,107,255,0.35),_transparent_65%)] blur-3xl opacity-70" />
       <div className="relative">
         <p className="text-[11px] tracking-[0.35em] uppercase text-[#2F6BFF] animate-fade-rise">

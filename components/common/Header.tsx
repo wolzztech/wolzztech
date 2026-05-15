@@ -71,7 +71,7 @@ export function Header() {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <nav className="flex-1 space-y-2 overflow-y-auto px-4 py-6 sm:px-5 sm:py-8">
+            <nav aria-label="Mobile navigation" className="flex-1 space-y-2 overflow-y-auto px-4 py-6 sm:px-5 sm:py-8">
               {nav.map((item) => {
                 const active = linkActive(pathname, item.href);
                 return (
@@ -113,7 +113,7 @@ export function Header() {
             >
               <Image
                 src="/transparent.png"
-                alt=""
+                alt="Wolzz logo mark"
                 width={40}
                 height={40}
                 className="h-9 w-9 object-contain"
@@ -128,7 +128,7 @@ export function Header() {
             </Link>
           </div>
 
-          <nav className="hidden lg:flex items-center gap-8 text-[13px] font-medium tracking-wide text-white/70">
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-8 text-[13px] font-medium tracking-wide text-white/70">
             {nav.map((item) => {
               const active = linkActive(pathname, item.href);
               return (

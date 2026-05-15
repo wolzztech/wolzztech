@@ -1,10 +1,17 @@
+import type { Metadata } from "next";
 import { TeamMemberPhoto } from "@/components/team/TeamMemberPhoto";
 import { MarketingPage } from "@/components/layout/MarketingPage";
+import { PageSeo } from "@/components/seo/PageSeo";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { seoPages } from "@/lib/seo/pages";
 import { teamMembers } from "@/lib/team";
 import Link from "next/link";
 
+export const metadata: Metadata = createPageMetadata(seoPages.team);
+
 export default function TeamPage() {
   return (
+    <PageSeo page="team">
     <MarketingPage
       eyebrow="Team"
       title="People behind the Wolzz"
@@ -65,5 +72,6 @@ export default function TeamPage() {
         </Link>
       </div>
     </MarketingPage>
+    </PageSeo>
   );
 }

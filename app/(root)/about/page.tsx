@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import { MarketingPage } from "@/components/layout/MarketingPage";
+import { PageSeo } from "@/components/seo/PageSeo";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { seoPages } from "@/lib/seo/pages";
 import Link from "next/link";
+
+export const metadata: Metadata = createPageMetadata(seoPages.about);
 
 const pillars = [
   {
@@ -43,6 +49,7 @@ const fits = [
 
 export default function AboutPage() {
   return (
+    <PageSeo page="about">
     <MarketingPage
       eyebrow="About"
       title="We are Wolzz"
@@ -122,5 +129,6 @@ export default function AboutPage() {
       </div>
 
     </MarketingPage>
+    </PageSeo>
   );
 }

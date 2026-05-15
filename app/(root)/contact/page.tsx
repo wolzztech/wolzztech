@@ -1,6 +1,12 @@
+import type { Metadata } from "next";
 import { ContactAside } from "@/components/contact/ContactAside";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { MarketingPage } from "@/components/layout/MarketingPage";
+import { PageSeo } from "@/components/seo/PageSeo";
+import { createPageMetadata } from "@/lib/seo/metadata";
+import { seoPages } from "@/lib/seo/pages";
+
+export const metadata: Metadata = createPageMetadata(seoPages.contact);
 
 const trust = [
   { value: "24h", label: "Typical reply time" },
@@ -10,6 +16,7 @@ const trust = [
 
 export default function ContactPage() {
   return (
+    <PageSeo page="contact">
     <MarketingPage
       eyebrow="Contact"
       title="Let's build the impossible"
@@ -32,5 +39,6 @@ export default function ContactPage() {
         <ContactAside />
       </div>
     </MarketingPage>
+    </PageSeo>
   );
 }

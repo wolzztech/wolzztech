@@ -1,14 +1,16 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://wolzz.com";
+import { site } from "@/lib/seo/site";
 
 export default function robots(): MetadataRoute.Robots {
+  const base = site.url.replace(/\/$/, "");
+
   return {
     rules: {
       userAgent: "*",
       allow: "/",
       disallow: ["/admin/", "/api/"],
     },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    sitemap: `${base}/sitemap.xml`,
+    host: base,
   };
 }

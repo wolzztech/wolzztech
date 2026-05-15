@@ -1,14 +1,14 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://wolzz.com";
-
-const routes = ["", "/services", "/work", "/about", "/team", "/contact"] as const;
+import { seoPages } from "@/lib/seo/pages";
+import { site } from "@/lib/seo/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map((route) => ({
-    url: `${siteUrl}${route}`,
+  const pages = Object.values(seoPages);
+
+  return pages.map((page) => ({
+    url: `${site.url.replace(/\/$/, "")}${page.path}`,
     lastModified: new Date(),
-    changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : 0.8,
+    changeFrequency: page.path === "/" ? "weekly" : "monthly",
+    priority: page.path === "/" ? 1 : page.path === "/contact" ? 0.9 : 0.8,
   }));
 }
