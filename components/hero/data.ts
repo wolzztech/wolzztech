@@ -1,16 +1,19 @@
+import { teamMembers } from "@/lib/team";
+
 export const heroStats = [
-  { label: "PROJECTS DELIVERED", value: "50+" },
-  { label: "HAPPY CLIENTS", value: "30+" },
+  { label: "PROJECTS DELIVERED", value: "20+" },
+  { label: "HAPPY CLIENTS", value: "20+" },
   { label: "SUCCESS RATE", value: "99%" },
   { label: "YEARS OF EXPERIENCE", value: "5+" },
 ] as const;
 
 export const heroTech = [
-  "Next.js",
-  "TypeScript",
-  "Stripe",
-  "Supabase",
-  "AWS",
+  "Java Script",
+  "Python",
+  "Backend",
+  "Frontend",
+  "Database",
+  "Cloud Deployment",
 ] as const;
 
 export const heroServices = [
@@ -20,7 +23,7 @@ export const heroServices = [
     icon: "web",
   },
   {
-    title: "Mobile Apps",
+    title: "App Development",
     desc: "Native-feel experiences with obsessive polish and performance.",
     icon: "mobile",
   },
@@ -47,25 +50,9 @@ export const heroFeatures = [
   { title: "Future Ready", icon: "spark" as const },
 ];
 
-export const heroTeam = [
-  {
-    name: "Jordan Lee",
-    role: "Founder & Lead Engineer",
-    initials: "JL",
-  },
-  {
-    name: "Sam Rivera",
-    role: "Product & Strategy",
-    initials: "SR",
-  },
-  {
-    name: "Casey Morgan",
-    role: "Full-Stack Development",
-    initials: "CM",
-  },
-  {
-    name: "Riley Chen",
-    role: "UI/UX & Brand",
-    initials: "RC",
-  },
-] as const;
+export const heroTeam = teamMembers.map(({ name, role, initials, image }) => ({
+  name,
+  role,
+  initials,
+  image,
+}));

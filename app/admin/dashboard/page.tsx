@@ -1,5 +1,6 @@
 import { listContacts } from "@/lib/db/client";
 
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {

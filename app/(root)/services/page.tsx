@@ -1,6 +1,6 @@
 import { MarketingPage } from "@/components/layout/MarketingPage";
 import Link from "next/link";
-import { ArrowUpRight, Cpu, LayoutGrid, Palette, Smartphone } from "lucide-react";
+import { ArrowUpRight, BarChart2, Cpu, LayoutGrid, Palette, ShieldCheck, Smartphone } from "lucide-react";
 
 const items = [
   {
@@ -22,6 +22,16 @@ const items = [
     title: "Mobile excellence",
     body: "Cross-platform and native-grade flows with obsessive attention to gestures and polish.",
     icon: Smartphone,
+  },
+  {
+    title: "Security & compliance",
+    body: "Auth flows, data handling, and audit-ready infrastructure built to enterprise standards from day one.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Growth engineering",
+    body: "A/B testing, analytics instrumentation, and conversion loops wired directly into the product layer.",
+    icon: BarChart2,
   },
 ];
 

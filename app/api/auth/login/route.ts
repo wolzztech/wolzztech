@@ -4,6 +4,8 @@ import { sessionCookieOptions, signSession } from "@/lib/auth/session";
 import { ADMIN_EMAIL_DEFAULT } from "@/lib/config";
 import { getDb } from "@/lib/db/client";
 
+export const runtime = "nodejs";
+
 export async function POST(req: Request) {
   try {
     getDb();

@@ -1,24 +1,43 @@
 import { MarketingPage } from "@/components/layout/MarketingPage";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 const cases = [
   {
-    name: "Orbit Commerce",
-    tag: "Next.js · Payments · Scale",
-    result: "+38% conversion in 90 days",
+    name: "Ajwears",
+    tag: "Wordpress · Figma · SEO Optimization & Analytics",
+    result: "+43% conversion in 90 days",
+    link: "https://ajwears.com/",
+  },
+  {
+    name: "Howwe",
+    tag: "Laravel · React · Tailwind CSS · Hyper Pay · Flutter",
+    result: "Talent Management System",
+    link: "https://howwefun.com/",
+  },
+  {
+    name: "Team Fuel",
+    tag: "Laravel · React · Tailwind CSS · Firebase · Flutter",
+    result: "Team Management System",
+    link: "https://teamfuel.mbstack.net/",
+  },
+  {
+    name: "Malik AI Tools",
+    tag: "Next.js · Supabase · Learning",
+    result: "Full Fledge Blogging Platform",
     link: "https://malikaitools.com/",
   },
   {
-    name: "Pulse Health",
-    tag: "Mobile · HIPAA-minded architecture",
-    result: "4.9★ sustained app rating",
-    link: "https://malikaitools.com/",
+    name: "Malik Shehroz Ali",
+    tag: "Next.js · Google Credentials · Portfolio Website",
+    result: "Full Stack Developer Portfolio",
+    link: "https://malikshehrozali.vercel.app/",
   },
   {
-    name: "Nebula AI",
-    tag: "LLM workflows · Data platform",
-    result: "60% ops time saved",
-    link: "https://malikaitools.com/",
+    name: "Space Zoon",
+    tag: "Laravel · REST API's · Stripe · Flutter",
+    result: "Wills Management System",
+    link: "https://spacezone.mbcloud.space/",
   },
 ];
 
@@ -45,11 +64,11 @@ export default function WorkPage() {
                 <p className="mt-2 text-sm text-[#2F6BFF]">{c.tag}</p>
               </div>
               <div className="lg:text-right">
-                <p className="text-xs uppercase tracking-widest text-white/40">
+                {/* <p className="text-xs uppercase tracking-widest text-white/40">
                   Link
-                </p>
-                <Link href={c.link} target="_blank" rel="noopener noreferrer">
-                  Visit Now
+                </p> */}
+                <Link href={c.link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                  Visit Now <span><ArrowUpRight className="w-4 h-4" /></span>
                 </Link>
                 <p className="mt-1 text-lg font-bold text-white">{c.result}</p>
               </div>
