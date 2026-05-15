@@ -53,10 +53,35 @@ const montserrat = localFont({
   ],
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://wolzz.com";
+
 export const metadata: Metadata = {
-  title: "Wolzz — Software Agency",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Wolzz — Software Agency",
+    template: "%s · Wolzz",
+  },
   description:
     "Premium software agency shipping fast, secure, future-ready products.",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: siteUrl,
+    siteName: "Wolzz",
+    title: "Wolzz — Software Agency",
+    description:
+      "Premium software agency shipping fast, secure, future-ready products.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Wolzz — Software Agency",
+    description:
+      "Premium software agency shipping fast, secure, future-ready products.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({

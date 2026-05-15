@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { getDb, insertContact } from "@/lib/db/client";
 
+export const runtime = "nodejs";
+
 export async function POST(req: Request) {
   try {
     getDb();

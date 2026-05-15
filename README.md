@@ -14,7 +14,7 @@
 _Software Agency · Web & App Development · Digital Products_
 
 [![Website](https://img.shields.io/badge/🌐_Website-wolzz.com-000000?style=for-the-badge)](https://wolzz.com)
-[![Email](https://img.shields.io/badge/📬_Email-hello@wolzz.com-000000?style=for-the-badge)](mailto:hello@wolzz.com)
+[![Email](https://img.shields.io/badge/📬_Email-wolzztech@gmail.com-000000?style=for-the-badge)](mailto:wolzztech@gmail.com)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Wolzz-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/company/wolzz)
 [![Twitter](https://img.shields.io/badge/Twitter-@wolzz-1DA1F2?style=for-the-badge&logo=twitter)](https://twitter.com/wolzz)
 

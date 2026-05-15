@@ -4,7 +4,9 @@ import bcrypt from "bcryptjs";
 import Database from "better-sqlite3";
 import { ADMIN_EMAIL_DEFAULT } from "@/lib/config";
 
-const DB_DIR = path.join(process.cwd(), "data");
+const DB_DIR =
+  process.env.DATABASE_DIR ??
+  (process.env.VERCEL ? path.join("/tmp", "wolzz") : path.join(process.cwd(), "data"));
 const DB_PATH = path.join(DB_DIR, "app.db");
 
 let instance: Database.Database | null = null;
